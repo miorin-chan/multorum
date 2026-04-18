@@ -1,3 +1,14 @@
+---
+updates:
+  - candidate-groups-and-conflicts
+  - rulebook-overview
+  - rulebook-authoring
+  - worker-lifecycle
+  - orchestrator-runtime-surface
+  - cli-initialization-and-perspectives
+  - cli-orchestrator-worker-commands
+---
+
 # Perspective Operations
 
 See also: [Docs Index](index.md), [Candidate Groups and Conflicts](candidate-groups-and-conflicts.md), [Rulebook Overview](rulebook-overview.md).

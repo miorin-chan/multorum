@@ -1,3 +1,14 @@
+---
+updates:
+  - rulebook-overview
+  - file-set-algebra
+  - check-pipeline
+  - perspective-operations
+  - candidate-groups-and-conflicts
+  - cli-initialization-and-perspectives
+  - cli-orchestrator-worker-commands
+---
+
 # Rulebook Authoring
 
 See also: [Docs Index](index.md), [Rulebook Template](rulebook-template.md), [Bundles](bundles.md).

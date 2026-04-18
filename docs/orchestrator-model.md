@@ -1,3 +1,14 @@
+---
+updates:
+  - introduction
+  - candidate-groups-and-conflicts
+  - perspective-operations
+  - rulebook-overview
+  - worker-lifecycle
+  - cli-initialization-and-perspectives
+  - cli-orchestrator-worker-commands
+---
+
 # Orchestrator Model
 
 See also: [Docs Index](index.md), [Introduction](introduction.md), [Candidate Groups and Conflicts](candidate-groups-and-conflicts.md).

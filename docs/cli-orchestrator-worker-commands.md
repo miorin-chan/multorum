@@ -1,3 +1,15 @@
+---
+updates:
+  - perspective-operations
+  - candidate-groups-and-conflicts
+  - worker-runtime-surface
+  - worker-lifecycle
+  - mailbox-protocol
+  - merge-pipeline
+  - mcp-surface
+  - cli-worker-local-and-query
+---
+
 # CLI Orchestrator Worker Commands
 
 See also: [Docs Index](index.md), [CLI Initialization and Perspectives](cli-initialization-and-perspectives.md), [CLI Worker-Local and Query](cli-worker-local-and-query.md).

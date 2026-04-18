@@ -1,3 +1,12 @@
+---
+updates:
+  - rulebook-overview
+  - rulebook-template
+  - rulebook-authoring
+  - merge-pipeline
+  - cli-orchestrator-worker-commands
+---
+
 # Check Pipeline
 
 See also: [Docs Index](index.md), [File-Set Algebra](file-set-algebra.md), [Rulebook Template](rulebook-template.md).

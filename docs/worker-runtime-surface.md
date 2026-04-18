@@ -1,3 +1,13 @@
+---
+updates:
+  - workspace-layout
+  - orchestrator-runtime-surface
+  - worker-lifecycle
+  - mailbox-protocol
+  - cli-orchestrator-worker-commands
+  - cli-worker-local-and-query
+---
+
 # Worker Runtime Surface
 
 See also: [Docs Index](index.md), [Orchestrator Runtime Surface](orchestrator-runtime-surface.md), [Worker Lifecycle](worker-lifecycle.md).

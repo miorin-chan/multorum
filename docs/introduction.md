@@ -1,3 +1,14 @@
+---
+updates:
+  - orchestrator-model
+  - candidate-groups-and-conflicts
+  - rulebook-overview
+  - workspace-layout
+  - worker-lifecycle
+  - merge-pipeline
+  - mcp-surface
+---
+
 # Introduction
 
 See also: [Docs Index](index.md), [Orchestrator Model](orchestrator-model.md).

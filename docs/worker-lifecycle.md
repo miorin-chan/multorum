@@ -1,3 +1,14 @@
+---
+updates:
+  - worker-runtime-surface
+  - mailbox-protocol
+  - merge-pipeline
+  - candidate-groups-and-conflicts
+  - perspective-operations
+  - cli-orchestrator-worker-commands
+  - cli-worker-local-and-query
+---
+
 # Worker Lifecycle
 
 See also: [Docs Index](index.md), [Worker Runtime Surface](worker-runtime-surface.md), [Mailbox Protocol](mailbox-protocol.md).

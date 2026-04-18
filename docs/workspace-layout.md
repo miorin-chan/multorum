@@ -1,3 +1,13 @@
+---
+updates:
+  - bundles
+  - rulebook-template
+  - rulebook-overview
+  - orchestrator-runtime-surface
+  - worker-runtime-surface
+  - cli-initialization-and-perspectives
+---
+
 # Workspace Layout
 
 See also: [Docs Index](index.md), [Bundles](bundles.md), [Orchestrator Runtime Surface](orchestrator-runtime-surface.md).

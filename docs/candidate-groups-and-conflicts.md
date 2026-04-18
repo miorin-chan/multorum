@@ -1,3 +1,13 @@
+---
+updates:
+  - orchestrator-model
+  - perspective-operations
+  - worker-lifecycle
+  - orchestrator-runtime-surface
+  - cli-initialization-and-perspectives
+  - cli-orchestrator-worker-commands
+---
+
 # Candidate Groups and Conflicts
 
 See also: [Docs Index](index.md), [Orchestrator Model](orchestrator-model.md), [Perspective Operations](perspective-operations.md).

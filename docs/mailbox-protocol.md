@@ -1,3 +1,14 @@
+---
+updates:
+  - bundles
+  - worker-runtime-surface
+  - worker-lifecycle
+  - merge-pipeline
+  - mcp-surface
+  - cli-orchestrator-worker-commands
+  - cli-worker-local-and-query
+---
+
 # Mailbox Protocol
 
 See also: [Docs Index](index.md), [Worker Lifecycle](worker-lifecycle.md), [Merge Pipeline](merge-pipeline.md).

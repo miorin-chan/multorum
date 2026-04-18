@@ -1,3 +1,13 @@
+---
+updates:
+  - rulebook-overview
+  - rulebook-authoring
+  - perspective-operations
+  - orchestrator-model
+  - cli-initialization-and-perspectives
+  - cli-orchestrator-worker-commands
+---
+
 # File-Set Algebra
 
 See also: [Docs Index](index.md), [Rulebook Overview](rulebook-overview.md), [Check Pipeline](check-pipeline.md).

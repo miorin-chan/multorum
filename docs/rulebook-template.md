@@ -1,3 +1,14 @@
+---
+updates:
+  - rulebook-overview
+  - file-set-algebra
+  - check-pipeline
+  - rulebook-authoring
+  - workspace-layout
+  - orchestrator-runtime-surface
+  - cli-initialization-and-perspectives
+---
+
 # Rulebook Template
 
 See also: [Docs Index](index.md), [Check Pipeline](check-pipeline.md), [Rulebook Authoring](rulebook-authoring.md).

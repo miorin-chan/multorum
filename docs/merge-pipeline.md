@@ -1,3 +1,14 @@
+---
+updates:
+  - check-pipeline
+  - bundles
+  - orchestrator-runtime-surface
+  - worker-lifecycle
+  - mailbox-protocol
+  - mcp-surface
+  - cli-orchestrator-worker-commands
+---
+
 # Merge Pipeline
 
 See also: [Docs Index](index.md), [Mailbox Protocol](mailbox-protocol.md), [MCP Surface](mcp-surface.md).

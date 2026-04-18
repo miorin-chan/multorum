@@ -1,3 +1,11 @@
+---
+updates:
+  - mcp-surface
+  - cli-initialization-and-perspectives
+  - cli-worker-local-and-query
+  - cli-orchestrator-worker-commands
+---
+
 # CLI Utility and Server
 
 See also: [Docs Index](index.md), [CLI Worker-Local and Query](cli-worker-local-and-query.md).

@@ -1,3 +1,14 @@
+---
+updates:
+  - orchestrator-model
+  - worker-lifecycle
+  - mailbox-protocol
+  - cli-initialization-and-perspectives
+  - cli-orchestrator-worker-commands
+  - cli-worker-local-and-query
+  - cli-utility-and-server
+---
+
 # MCP Surface
 
 See also: [Docs Index](index.md), [Merge Pipeline](merge-pipeline.md), [CLI Initialization and Perspectives](cli-initialization-and-perspectives.md).

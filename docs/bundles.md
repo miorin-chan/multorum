@@ -1,3 +1,13 @@
+---
+updates:
+  - workspace-layout
+  - orchestrator-runtime-surface
+  - mailbox-protocol
+  - merge-pipeline
+  - cli-orchestrator-worker-commands
+  - cli-worker-local-and-query
+---
+
 # Bundles
 
 See also: [Docs Index](index.md), [Rulebook Authoring](rulebook-authoring.md), [Workspace Layout](workspace-layout.md).

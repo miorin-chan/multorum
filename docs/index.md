@@ -1,3 +1,28 @@
+---
+updates:
+  - introduction
+  - orchestrator-model
+  - candidate-groups-and-conflicts
+  - perspective-operations
+  - rulebook-overview
+  - file-set-algebra
+  - check-pipeline
+  - rulebook-template
+  - rulebook-authoring
+  - bundles
+  - workspace-layout
+  - orchestrator-runtime-surface
+  - worker-runtime-surface
+  - worker-lifecycle
+  - mailbox-protocol
+  - merge-pipeline
+  - mcp-surface
+  - cli-initialization-and-perspectives
+  - cli-orchestrator-worker-commands
+  - cli-worker-local-and-query
+  - cli-utility-and-server
+---
+
 # Design Segments
 
 This directory presents [DESIGN.md](../DESIGN.md) as smaller linked pages for focused reading. The full monolithic reference remains unchanged.

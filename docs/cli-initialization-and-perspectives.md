@@ -1,3 +1,13 @@
+---
+updates:
+  - perspective-operations
+  - candidate-groups-and-conflicts
+  - rulebook-overview
+  - rulebook-template
+  - mcp-surface
+  - cli-orchestrator-worker-commands
+---
+
 # CLI Initialization and Perspectives
 
 See also: [Docs Index](index.md), [MCP Surface](mcp-surface.md), [CLI Orchestrator Worker Commands](cli-orchestrator-worker-commands.md).

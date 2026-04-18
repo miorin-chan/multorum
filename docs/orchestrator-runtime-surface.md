@@ -1,3 +1,14 @@
+---
+updates:
+  - workspace-layout
+  - worker-runtime-surface
+  - candidate-groups-and-conflicts
+  - perspective-operations
+  - worker-lifecycle
+  - merge-pipeline
+  - cli-orchestrator-worker-commands
+---
+
 # Orchestrator Runtime Surface
 
 See also: [Docs Index](index.md), [Workspace Layout](workspace-layout.md), [Worker Runtime Surface](worker-runtime-surface.md).

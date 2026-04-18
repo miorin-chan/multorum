@@ -1,3 +1,14 @@
+---
+updates:
+  - worker-runtime-surface
+  - worker-lifecycle
+  - mailbox-protocol
+  - merge-pipeline
+  - cli-orchestrator-worker-commands
+  - mcp-surface
+  - cli-utility-and-server
+---
+
 # CLI Worker-Local and Query
 
 See also: [Docs Index](index.md), [CLI Orchestrator Worker Commands](cli-orchestrator-worker-commands.md), [CLI Utility and Server](cli-utility-and-server.md).
