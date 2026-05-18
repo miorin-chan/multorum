@@ -1,8 +1,10 @@
+// sirno:witness:worker-lifecycle:begin
 //! Shared runtime view types.
 //!
 //! These types represent orchestrator projections, worker contract
 //! snapshots, and mailbox summaries. They are designed to be reused by
 //! both the CLI and MCP surfaces.
+// sirno:witness:worker-lifecycle:end
 
 use std::path::PathBuf;
 
@@ -174,6 +176,7 @@ pub struct PerspectiveConflict {
     pub files: Vec<std::path::PathBuf>,
 }
 
+// sirno:witness:orchestrator-runtime-surface:begin
 /// Summary of one active perspective in the current runtime.
 ///
 /// Note: Derived from persisted group and worker state under
@@ -190,6 +193,7 @@ pub struct ActivePerspectiveSummary {
     /// Number of files in the materialized write boundary.
     pub write_count: usize,
 }
+// sirno:witness:orchestrator-runtime-surface:end
 
 /// Result of initializing `.multorum/` for a workspace.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -208,6 +212,7 @@ pub struct RulebookInit {
     pub warnings: Vec<String>,
 }
 
+// sirno:witness:candidate-groups:begin
 /// Result of creating a worker.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct CreateResult {
@@ -230,7 +235,9 @@ pub struct CreateResult {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub notices: Vec<AutoForwardNotice>,
 }
+// sirno:witness:candidate-groups:end
 
+// sirno:witness:perspective-forward:begin
 /// Result of forwarding one live candidate group to HEAD.
 ///
 /// Note: This is a group-scoped operation. Every live worker for the
@@ -248,6 +255,7 @@ pub struct PerspectiveForwardResult {
     /// New base commit (HEAD at the time of forwarding).
     pub new_base_commit: CanonicalCommitHash,
 }
+// sirno:witness:perspective-forward:end
 
 /// Result of discarding a worker.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]

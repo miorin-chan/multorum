@@ -1,3 +1,4 @@
+// sirno:witness:workspace-model:begin
 //! Storage helpers shared by the runtime entry points.
 //!
 //! The runtime model is intentionally filesystem-first: `.multorum/`
@@ -10,6 +11,7 @@
 //! The orchestrator persists runtime state as one file per candidate
 //! group under `.multorum/orchestrator/group/` and one file per worker
 //! under `.multorum/orchestrator/worker/`.
+// sirno:witness:workspace-model:end
 
 use super::timestamp::Timestamp;
 use std::collections::{BTreeMap, BTreeSet};
@@ -40,6 +42,7 @@ use crate::vcs::{CanonicalCommitHash, GitVcs, VersionControl};
 // Records
 // ---------------------------------------------------------------------------
 
+// sirno:witness:orchestrator-runtime-surface:begin
 /// One persisted candidate-group record stored under
 /// `.multorum/orchestrator/group/<Perspective>.toml`.
 ///
@@ -63,6 +66,7 @@ pub(crate) struct GroupStateRecord {
     /// Compiled write set at group formation.
     pub write_set: BTreeSet<PathBuf>,
 }
+// sirno:witness:orchestrator-runtime-surface:end
 
 /// One persisted worker record stored under
 /// `.multorum/orchestrator/worker/<worker>.toml`.
@@ -94,6 +98,7 @@ pub(crate) struct StateFile {
     pub groups: Vec<CandidateGroupRecord>,
 }
 
+// sirno:witness:candidate-groups:begin
 /// One candidate group with its compiled boundary and member workers.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct CandidateGroupRecord {
@@ -108,6 +113,7 @@ pub(crate) struct CandidateGroupRecord {
     /// Workers in this group.
     pub workers: Vec<WorkerEntry>,
 }
+// sirno:witness:candidate-groups:end
 
 impl CandidateGroupRecord {
     /// Whether the group has at least one live (non-finalized) worker.
@@ -493,6 +499,7 @@ impl RuntimeFs {
     }
 
     /// Run one shell-based rulebook check in a worktree.
+    // sirno:witness:check-pipeline:begin
     pub(crate) fn run_check(
         &self, worktree_root: &Path, name: &CheckName, command_text: &str,
     ) -> Result<(), RuntimeError> {
@@ -519,6 +526,7 @@ impl RuntimeFs {
         };
         Err(RuntimeError::CheckFailed(format!("{name}: {details}")))
     }
+    // sirno:witness:check-pipeline:end
 
     // -----------------------------------------------------------------------
     // TOML / path-list helpers
@@ -647,6 +655,7 @@ impl RuntimeFs {
     // -----------------------------------------------------------------------
 
     /// Initialize or repair the committed `.multorum/` project surface.
+    // sirno:witness:filesystem-layout:begin
     pub(crate) fn initialize_rulebook(&self) -> Result<RulebookInit, RuntimeError> {
         let multorum_root = self.paths.multorum_root();
         let gitignore_path = self.paths.multorum_gitignore();
@@ -687,6 +696,7 @@ impl RuntimeFs {
 
         Ok(RulebookInit { multorum_root, rulebook_path, gitignore_path, warnings })
     }
+    // sirno:witness:filesystem-layout:end
 
     // -----------------------------------------------------------------------
     // State directories
@@ -763,6 +773,7 @@ impl RuntimeFs {
     }
 
     /// Prepare the worker-local runtime surface.
+    // sirno:witness:worker-runtime-surface:begin
     pub(crate) fn prepare_worker_runtime(
         &self, worker: &WorkerEntry, group: &CandidateGroupRecord,
     ) -> Result<(), RuntimeError> {
@@ -823,6 +834,7 @@ impl RuntimeFs {
         );
         Ok(())
     }
+    // sirno:witness:worker-runtime-surface:end
 
     // -----------------------------------------------------------------------
     // Exclusion set
@@ -843,6 +855,7 @@ impl RuntimeFs {
     /// The exclusion set is the union of every live candidate group's
     /// read and write sets. It must be rewritten after every persisted
     /// state update so the projection always matches runtime state.
+    // sirno:witness:conflict-free-invariant:begin
     pub(crate) fn rewrite_exclusion_set(&self, state: &StateFile) -> Result<(), RuntimeError> {
         let exclusion = Self::collect_exclusion_set(state);
         let path = self.paths.orchestrator().exclusion_set();
@@ -850,6 +863,7 @@ impl RuntimeFs {
         tracing::trace!(count = exclusion.len(), "rewrote orchestrator exclusion set");
         Ok(())
     }
+    // sirno:witness:conflict-free-invariant:end
 
     // -----------------------------------------------------------------------
     // Audit
@@ -866,6 +880,7 @@ impl RuntimeFs {
     /// Note: Merge staging is allocated with `tempfile` in the system
     /// temp directory so transient artifacts do not pollute
     /// `.multorum/orchestrator/`.
+    // sirno:witness:audit-trail:begin
     pub(crate) fn prepare_merge_artifacts(
         &self, updated_state: &StateFile, worker: &WorkerEntry, group: &CandidateGroupRecord,
         verification: &MergeVerification, payload: BundlePayload,
@@ -964,6 +979,7 @@ impl RuntimeFs {
 
         Ok(StagedMergeArtifacts { promotions, staging_dir: Some(staging_dir) })
     }
+    // sirno:witness:audit-trail:end
 
     fn ensure_multorum_gitignore(&self) -> Result<Vec<&'static str>, RuntimeError> {
         let gitignore_path = self.paths.multorum_gitignore();
@@ -993,6 +1009,7 @@ impl RuntimeFs {
     // -----------------------------------------------------------------------
 
     /// Publish a mailbox bundle and transfer any path-backed payloads.
+    // sirno:witness:mailbox-protocol:begin
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn publish_bundle(
         &self, worktree_root: &Path, direction: MailboxDirection, kind: MessageKind,
@@ -1039,6 +1056,7 @@ impl RuntimeFs {
             notices: Vec::new(),
         })
     }
+    // sirno:witness:mailbox-protocol:end
 
     /// Read mailbox bundles matching a sequence filter.
     ///
@@ -1194,6 +1212,7 @@ impl RuntimeFs {
 ///
 /// Checks omitted from the optional `[check.policy]` table default to
 /// `always`, so skip requests for them are rejected here.
+// sirno:witness:check-pipeline:begin
 pub(super) fn validate_skip_request(
     rulebook: &CompiledRulebook, skip_checks: &[CheckName],
 ) -> Result<BTreeSet<CheckName>, RuntimeError> {
@@ -1209,3 +1228,4 @@ pub(super) fn validate_skip_request(
     }
     Ok(accepted)
 }
+// sirno:witness:check-pipeline:end

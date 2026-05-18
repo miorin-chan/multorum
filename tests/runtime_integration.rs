@@ -340,6 +340,7 @@ fn hint_worker_requires_active_state() {
 }
 
 #[test]
+// sirno:witness:merge-pipeline:begin
 fn merge_worker_cherry_picks_allowed_changes() {
     let (repo, orchestrator, _) = setup_repo();
     let provision = orchestrator.create_worker(CreateWorker::new(perspective())).unwrap();
@@ -365,6 +366,7 @@ fn merge_worker_cherry_picks_allowed_changes() {
         "pub fn owned() -> i32 { 3 }\n"
     );
 }
+// sirno:witness:merge-pipeline:end
 
 #[test]
 fn same_perspective_can_spawn_multiple_workers_and_close_the_group_on_integration() {
@@ -903,6 +905,7 @@ fn send_commit_reports_missing_commit_with_worktree_context() {
 
 // --- Exclusion-set and runtime-state behavior ---
 
+// sirno:witness:conflict-free-invariant:begin
 fn read_exclusion_set(dir: &Path) -> BTreeSet<PathBuf> {
     let path = dir.canonicalize().unwrap().join(".multorum/orchestrator/exclusion-set.txt");
     if !path.exists() {
@@ -974,6 +977,7 @@ fn exclusion_set_clears_after_merge() {
     orchestrator.merge_worker(result.worker_id, vec![], BundlePayload::default()).unwrap();
     assert!(read_exclusion_set(dir.path()).is_empty());
 }
+// sirno:witness:conflict-free-invariant:end
 
 #[test]
 fn merge_accepts_empty_worker_commit_with_non_empty_submission_payload() {
@@ -1025,6 +1029,7 @@ fn merge_accepts_empty_worker_commit_with_non_empty_submission_payload() {
 }
 
 #[test]
+// sirno:witness:audit-trail:begin
 fn merge_writes_audit_entry() {
     let (dir, orchestrator, _head) = setup_repo();
     let result = orchestrator.create_worker(CreateWorker::new(perspective())).unwrap();
@@ -1065,6 +1070,7 @@ fn merge_writes_audit_entry() {
     assert!(body_path.exists(), "audit rationale body missing");
     assert!(fs::read_to_string(&body_path).unwrap().contains("improved logic"));
 }
+// sirno:witness:audit-trail:end
 
 #[test]
 fn merge_writes_audit_entry_without_rationale() {
@@ -1232,6 +1238,7 @@ fn merge_rejects_duplicate_audit_artifact_names_without_integrating_the_worker_c
 }
 
 #[test]
+// sirno:witness:conflict-free-invariant:begin
 fn orchestrator_hook_rejects_commit_touching_excluded_file() {
     let (dir, orchestrator, _head) = setup_repo();
     let root = dir.path().canonicalize().unwrap();
@@ -1264,6 +1271,7 @@ fn orchestrator_hook_rejects_commit_touching_excluded_file() {
         "hook error should mention exclusion set, got: {stderr}"
     );
 }
+// sirno:witness:conflict-free-invariant:end
 
 #[test]
 fn orchestrator_hook_allows_commit_outside_exclusion_set() {
@@ -1289,6 +1297,7 @@ fn orchestrator_hook_allows_commit_outside_exclusion_set() {
 }
 
 #[test]
+// sirno:witness:git-worktrees:begin
 fn worker_and_orchestrator_share_one_pre_commit_hook() {
     let (dir, orchestrator, _head) = setup_repo();
     let root = dir.path().canonicalize().unwrap();
@@ -1337,3 +1346,4 @@ fn worker_and_orchestrator_share_one_pre_commit_hook() {
         "orchestrator hook error should mention exclusion set, got: {orchestrator_stderr}"
     );
 }
+// sirno:witness:git-worktrees:end

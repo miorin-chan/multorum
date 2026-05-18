@@ -1,8 +1,10 @@
+// sirno:witness:mcp-surface:begin
 //! Schema contract stability tests.
 //!
 //! These tests catch accidental renames, removals, or type changes in the
 //! MCP tool and resource surfaces by asserting against hardcoded expected
 //! values.
+// sirno:witness:mcp-surface:end
 
 use multorum::mcp::dto::ToolInputType;
 

@@ -1,3 +1,4 @@
+// sirno:witness:mailbox-protocol:begin
 //! Mailbox protocol types for orchestrator-worker communication.
 //!
 //! The mailbox protocol uses directory bundles (see [`crate::bundle`]) as
@@ -6,6 +7,7 @@
 //! envelope, message classification, sequencing, acknowledgement, and
 //! routing direction. The general bundle payload type lives in
 //! [`crate::bundle::BundlePayload`].
+// sirno:witness:mailbox-protocol:end
 
 use std::path::PathBuf;
 

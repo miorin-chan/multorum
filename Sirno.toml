@@ -8,6 +8,10 @@ path = "multorum-lake"
 # Paths in lake that Sirno skips while reading, checking, querying, and rendering footers.
 ignore = [".obsidian"]
 
+[repo]
+# Repository files, directories, or globs scanned for witness blocks.
+members = ["Sirno.toml", ".multorum/rulebook.toml", "src", "tests"]
+
 [witness]
 # Witness delimiter regex pairs; each first capture group is the entry id.
 # Canonical filename entry-id capture: ([^\x00-\x1F\x7F<>:"/\\|?*.,\r\n]+)
@@ -19,6 +23,10 @@ end = '(?m)^[ \t]*//[ \t]*sirno:witness:([^\x00-\x1F\x7F<>:"/\\|?*.,\r\n]+):end'
 begin = '(?m)^[ \t]*<!--[ \t]*sirno:witness:([^\x00-\x1F\x7F<>:"/\\|?*.,\r\n]+):begin[ \t]*-->'
 end = '(?m)^[ \t]*<!--[ \t]*sirno:witness:([^\x00-\x1F\x7F<>:"/\\|?*.,\r\n]+):end[ \t]*-->'
 
+[[witness.delimiters]]
+begin = '(?m)^[ \t]*#[ \t]*sirno:witness:([^\x00-\x1F\x7F<>:"/\\|?*.,\r\n]+):begin'
+end = '(?m)^[ \t]*#[ \t]*sirno:witness:([^\x00-\x1F\x7F<>:"/\\|?*.,\r\n]+):end'
+
 [check]
 # Require generated footers to match current metadata during checks.
 render = true
@@ -29,7 +37,9 @@ render = true
 # `belongs` renders review neighborhoods into generated footers.
 # `refines` records vertical design refinement for query and review.
 
+# sirno:witness:category:begin
 [structural.category]
+# sirno:witness:category:end
 
 [structural.belongs]
 to = { render = true, ripple = { lake = true } }

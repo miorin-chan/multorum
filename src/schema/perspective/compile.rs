@@ -1,9 +1,11 @@
+// sirno:witness:rulebook-perspectives-workers:begin
 //! Compilation of perspective declarations into concrete file sets.
 //!
 //! Takes a [`PerspectiveTable`] and a pre-compiled file set map
 //! (`BTreeMap<fileset::Name, BTreeSet<PathBuf>>`), evaluates each
 //! perspective's read and write expressions, and returns the concrete
 //! file lists that runtime conflict checks later consume.
+// sirno:witness:rulebook-perspectives-workers:end
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;

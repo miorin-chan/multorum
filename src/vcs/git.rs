@@ -30,6 +30,7 @@ const HOOK_GUARD_END: &str = "# >>> END MULTORUM HOOK <<<";
 /// The exit status is captured into a variable and re-raised explicitly
 /// instead of using `|| exit $?`, because POSIX `set -e` is suppressed
 /// inside the left-hand side of `||`.
+// sirno:witness:conflict-free-invariant:begin
 const HOOK_BODY: &str = r#"(
 set -eu
 
@@ -77,6 +78,7 @@ fi
 )
 _multorum_rc=$?
 if [ "$_multorum_rc" -ne 0 ]; then exit "$_multorum_rc"; fi"#;
+// sirno:witness:conflict-free-invariant:end
 
 /// Git backend for Multorum repository operations.
 #[derive(Debug, Default, Clone, Copy)]
@@ -292,6 +294,7 @@ impl VersionControl for GitVcs {
         Ok(output.lines().filter(|line| !line.trim().is_empty()).map(PathBuf::from).collect())
     }
 
+    // sirno:witness:git-worktrees:begin
     fn create_worktree(
         &self, workspace_root: &Path, worktree_root: &Path, base_commit: &CanonicalCommitHash,
     ) -> Result<()> {
@@ -328,6 +331,7 @@ impl VersionControl for GitVcs {
         self.run_command(command, "remove worktree")?;
         Ok(true)
     }
+    // sirno:witness:git-worktrees:end
 
     fn ensure_clean_workspace(&self, workspace_root: &Path) -> Result<()> {
         let changed_paths = self.dirty_paths(workspace_root, false)?;
@@ -385,6 +389,7 @@ impl VersionControl for GitVcs {
         self.run_command(command, "checkout detached worker commit").map(|_| ())
     }
 
+    // sirno:witness:git-worktrees:begin
     fn forward_worktree(
         &self, worktree_root: &Path, from_base: &CanonicalCommitHash, to_base: &CanonicalCommitHash,
     ) -> Result<CanonicalCommitHash> {
@@ -415,11 +420,14 @@ impl VersionControl for GitVcs {
 
         self.head_commit(worktree_root)
     }
+    // sirno:witness:git-worktrees:end
 
+    // sirno:witness:worker-runtime-surface:begin
     fn install_worker_runtime_support(&self, worktree_root: &Path) -> Result<()> {
         self.install_worker_exclude(worktree_root)?;
         self.install_pre_commit_hook(worktree_root)
     }
+    // sirno:witness:worker-runtime-surface:end
 
     fn install_shared_runtime_support(&self, workspace_root: &Path) -> Result<()> {
         self.install_pre_commit_hook(workspace_root)
@@ -442,6 +450,25 @@ impl VersionControl for GitVcs {
         let output = self.run_command(command, "list commit files")?;
         Ok(output.lines().filter(|line| !line.trim().is_empty()).map(PathBuf::from).collect())
     }
+}
+
+fn absolutize_git_path(worktree_root: &Path, path: &str) -> PathBuf {
+    let candidate = PathBuf::from(path);
+    if candidate.is_absolute() { candidate } else { worktree_root.join(candidate) }
+}
+
+fn normalize_worktree_path(workspace_root: &Path, worktree_root: &Path) -> PathBuf {
+    if worktree_root.is_absolute() {
+        worktree_root.to_path_buf()
+    } else {
+        workspace_root.join(worktree_root)
+    }
+}
+
+fn command_failure_details(stdout: &[u8], stderr: &[u8]) -> String {
+    let stderr = String::from_utf8_lossy(stderr);
+    let stdout = String::from_utf8_lossy(stdout);
+    if stderr.trim().is_empty() { stdout.trim().to_owned() } else { stderr.trim().to_owned() }
 }
 
 #[cfg(test)]
@@ -519,23 +546,4 @@ mod tests {
         assert_eq!(git(dir.path(), &["log", "-1", "--format=%s"]), "incr: update owned");
         assert!(git(dir.path(), &["status", "--porcelain"]).is_empty());
     }
-}
-
-fn absolutize_git_path(worktree_root: &Path, path: &str) -> PathBuf {
-    let candidate = PathBuf::from(path);
-    if candidate.is_absolute() { candidate } else { worktree_root.join(candidate) }
-}
-
-fn normalize_worktree_path(workspace_root: &Path, worktree_root: &Path) -> PathBuf {
-    if worktree_root.is_absolute() {
-        worktree_root.to_path_buf()
-    } else {
-        workspace_root.join(worktree_root)
-    }
-}
-
-fn command_failure_details(stdout: &[u8], stderr: &[u8]) -> String {
-    let stderr = String::from_utf8_lossy(stderr);
-    let stdout = String::from_utf8_lossy(stdout);
-    if stderr.trim().is_empty() { stdout.trim().to_owned() } else { stderr.trim().to_owned() }
 }

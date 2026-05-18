@@ -1,8 +1,10 @@
+// sirno:witness:rulebook-perspectives-workers:begin
 //! Integration tests for the perspective pipeline.
 //!
 //! Exercises the full path: TOML deserialization of file sets and
 //! perspectives → file set compilation against a real temporary
 //! directory → perspective compilation.
+// sirno:witness:rulebook-perspectives-workers:end
 
 use std::collections::BTreeSet;
 use std::fs;

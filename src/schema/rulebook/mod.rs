@@ -1,3 +1,4 @@
+// sirno:witness:rulebook:begin
 //! Typed rulebook support for `.multorum/rulebook.toml`.
 //!
 //! A rulebook is the single committed configuration file that defines
@@ -34,6 +35,7 @@
 //! The rulebook module deliberately stops at typed loading and
 //! compilation. Runtime state projection and group-level base commit
 //! pinning belong to the orchestrator service.
+// sirno:witness:rulebook:end
 
 pub mod check;
 pub mod compile;

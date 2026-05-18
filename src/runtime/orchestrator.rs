@@ -1,3 +1,4 @@
+// sirno:witness:orchestrator:begin
 //! Orchestrator-facing runtime service surface.
 //!
 //! This module defines the typed operations available to orchestrator
@@ -7,6 +8,7 @@
 //! The rulebook is read from disk (the working tree) whenever needed.
 //! There is no activation or pinning step — the rulebook is a
 //! declaration file that Multorum consults at operation time.
+// sirno:witness:orchestrator:end
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
@@ -314,6 +316,7 @@ impl FsOrchestratorService {
         Ok((self.allocate_worker_id(perspective, state)?, None))
     }
 
+    // sirno:witness:conflict-free-invariant:begin
     fn validate_create_boundary(
         &self, perspective: &PerspectiveName, candidate: &CompiledPerspective, state: &StateFile,
     ) -> Result<()> {
@@ -335,6 +338,7 @@ impl FsOrchestratorService {
 
         Ok(())
     }
+    // sirno:witness:conflict-free-invariant:end
 
     fn cleanup_workspace_before_create(&self, worker: &WorkerEntry) -> Result<()> {
         self.fs.vcs().remove_worktree(self.fs.workspace_root(), &worker.worktree_path)?;
@@ -412,6 +416,7 @@ impl FsOrchestratorService {
         if base_changed || boundary_changed { Some((base_changed, boundary_changed)) } else { None }
     }
 
+    // sirno:witness:perspective-forward:begin
     fn load_forward_workers(
         &self, perspective: &PerspectiveName, state: &StateFile,
     ) -> Result<Vec<ForwardWorker>> {
@@ -642,6 +647,7 @@ impl FsOrchestratorService {
             new_base_commit,
         })
     }
+    // sirno:witness:perspective-forward:end
 
     fn rollback_forward_worktrees(
         &self, workers: &[ForwardWorker], forwarded_worker_ids: &BTreeSet<WorkerId>,
@@ -732,6 +738,7 @@ impl OrchestratorService for FsOrchestratorService {
         Ok(compiled.perspective_summaries())
     }
 
+    // sirno:witness:perspective-validation:begin
     fn validate_perspectives(
         &self, perspectives: Vec<PerspectiveName>, no_live: bool,
     ) -> Result<PerspectiveValidation> {
@@ -791,6 +798,7 @@ impl OrchestratorService for FsOrchestratorService {
 
         Ok(PerspectiveValidation { ok: conflicts.is_empty(), perspectives: summaries, conflicts })
     }
+    // sirno:witness:perspective-validation:end
 
     fn list_workers(&self) -> Result<Vec<WorkerSummary>> {
         let state = self.fs.load_state()?;
@@ -847,6 +855,7 @@ impl OrchestratorService for FsOrchestratorService {
         Ok(ack)
     }
 
+    // sirno:witness:worker-lifecycle:begin
     fn create_worker(&self, request: CreateWorker) -> Result<CreateResult> {
         let CreateWorker { perspective, worker_id, task, overwriting_worktree, auto_forward } =
             request;
@@ -996,6 +1005,7 @@ impl OrchestratorService for FsOrchestratorService {
             notices,
         })
     }
+    // sirno:witness:worker-lifecycle:end
 
     fn forward_perspective(
         &self, perspective: PerspectiveName,
@@ -1135,6 +1145,7 @@ impl OrchestratorService for FsOrchestratorService {
         })
     }
 
+    // sirno:witness:merge-pipeline:begin
     fn merge_worker(
         &self, worker_id: WorkerId, skip_checks: Vec<CheckName>, audit_payload: BundlePayload,
     ) -> Result<MergeResult> {
@@ -1302,6 +1313,7 @@ impl OrchestratorService for FsOrchestratorService {
             skipped_checks: verification.skipped_checks,
         })
     }
+    // sirno:witness:merge-pipeline:end
 
     fn status(&self) -> Result<OrchestratorStatus> {
         let state = self.fs.load_state()?;

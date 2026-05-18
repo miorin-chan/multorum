@@ -1,3 +1,4 @@
+# sirno:witness:rulebook:begin
 # Define shared file ownership vocabulary first.
 # `Name.glob` binds a glob; `Name.opaque` claims a directory exclusively.
 # `Name = "Expr"` combines names with |, &, and -.
@@ -46,3 +47,4 @@ write = "SchemaFileset | SchemaPerspective | RuntimeWorkerIdentity | McpTranspor
 # Add commands under `[check.command]` and optional skip policies under `[check.policy]`.
 [check]
 pipeline = []
+# sirno:witness:rulebook:end

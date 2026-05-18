@@ -1,3 +1,4 @@
+// sirno:witness:file-set-algebra:begin
 //! File set algebra for Multorum rulebooks.
 //!
 //! This module implements the file set algebra described in the design
@@ -12,6 +13,7 @@
 //! 3. Validate: no cycles, no undefined references.
 //! 4. Compile: expand globs, evaluate set operations.
 //! 5. Produce a concrete `BTreeSet<PathBuf>` per named file set.
+// sirno:witness:file-set-algebra:end
 
 pub mod compile;
 pub mod error;

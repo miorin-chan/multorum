@@ -1,3 +1,4 @@
+// sirno:witness:instruction-reference:begin
 //! Command-line interface for the Multorum orchestrator.
 //!
 //! Every state transition in Multorum is the result of an explicit
@@ -14,6 +15,7 @@
 //! - `util methodology` prints the high-level role guidance shipped with
 //!   the binary so agents can bootstrap themselves without
 //!   repository-local skill files.
+// sirno:witness:instruction-reference:end
 
 use std::path::PathBuf;
 

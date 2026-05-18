@@ -1,3 +1,4 @@
+// sirno:witness:check-pipeline:begin
 //! Check pipeline declarations from the `[check]` rulebook table.
 //!
 //! Checks are project-defined commands that run after the mandatory
@@ -6,6 +7,7 @@
 //!
 //! The `[check.policy]` map is optional. Any declared check without an
 //! explicit policy entry defaults to [`CheckPolicy::Always`].
+// sirno:witness:check-pipeline:end
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::{fmt, str::FromStr};

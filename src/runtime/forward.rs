@@ -1,8 +1,10 @@
+// sirno:witness:perspective-forward:begin
 //! Typed auto-forward metadata shared across runtime surfaces.
 //!
 //! These types describe what the orchestrator proved before moving a
 //! candidate group and how caller-visible operations report executed or
 //! skipped auto-forward decisions.
+// sirno:witness:perspective-forward:end
 
 use serde::{Deserialize, Serialize};
 

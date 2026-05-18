@@ -1,7 +1,9 @@
+// sirno:witness:filesystem-layout:begin
 //! Canonical filesystem paths for Multorum runtime data.
 //!
 //! These helpers centralize `.multorum/` path construction so the rest
 //! of the runtime layer does not duplicate stringly-typed path logic.
+// sirno:witness:filesystem-layout:end
 
 use std::ffi::OsStr;
 use std::path::{Path, PathBuf};

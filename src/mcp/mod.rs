@@ -1,3 +1,4 @@
+// sirno:witness:mcp-surface:begin
 //! Model Context Protocol scaffolding for Multorum.
 //!
 //! This module defines the dependency-light MCP facade and the stdio
@@ -8,6 +9,7 @@
 //! Path-backed bundle payloads follow the same ownership-transfer model
 //! as the CLI: once publication succeeds, Multorum moves those files
 //! into `.multorum/` storage instead of copying them.
+// sirno:witness:mcp-surface:end
 
 pub mod dto;
 pub mod error;

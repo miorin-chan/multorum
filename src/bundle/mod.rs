@@ -1,3 +1,4 @@
+// sirno:witness:bundles:begin
 //! General-purpose content bundle.
 //!
 //! A bundle is a directory containing a `body.md` primary content file
@@ -9,6 +10,7 @@
 //! This module owns the bundle payload type, filesystem writer, and
 //! error type. It is consumed by the runtime layer but has no
 //! dependency on runtime types itself.
+// sirno:witness:bundles:end
 
 pub mod error;
 pub mod payload;
