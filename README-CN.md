@@ -118,6 +118,40 @@ cargo install --git https://github.com/LighghtEeloo/multorum.git
 
 使用 `cargo uninstall multorum` 可以完全卸载。我们不会留下垃圾。承诺。
 
+### 开发者设置
+
+本仓库使用 Sirno 管理设计 lake。
+在编辑 `multorum-lake/` 或使用 Sirno MCP 工具之前，先安装 Sirno：
+
+```bash
+cargo install sirno
+```
+
+对于支持 MCP 的代行者宿主，将 Sirno stdio 服务器添加到宿主的 MCP 配置中。
+使用已安装二进制文件的绝对路径。
+`command -v sirno` 会输出该路径。
+
+```toml
+[mcp_servers.sirno]
+command = "/absolute/path/to/sirno"
+args = ["util", "mcp"]
+```
+
+对于 JSON 格式的 MCP 配置，同一个服务器写作：
+
+```json
+{
+  "mcpServers": {
+    "sirno": {
+      "command": "/absolute/path/to/sirno",
+      "args": ["util", "mcp"]
+    }
+  }
+}
+```
+
+重新加载宿主，然后在使用 Sirno 项目工具之前，用 `cwd` 将服务器绑定到本仓库根目录。
+
 <details>
 <summary><strong>Shell 补全</strong></summary>
 墨缇斯可以为 Bash、Zsh、Fish、Elvish 和 PowerShell 生成 shell 补全脚本。你可以直接从二进制文件 source 这些脚本，以获得始终最新的体验。

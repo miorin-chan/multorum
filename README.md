@@ -76,6 +76,40 @@ cargo install --git https://github.com/LighghtEeloo/multorum.git
 
 Use `cargo uninstall multorum` to completely remove it. We won't litter. Promise.
 
+### Developer Setup
+
+This repository uses Sirno for its design lake.
+Install Sirno before editing `multorum-lake/` or using the Sirno MCP tools:
+
+```bash
+cargo install sirno
+```
+
+For an MCP-capable agent host, add a Sirno stdio server to the host's MCP config.
+Use an absolute path to the installed binary.
+`command -v sirno` prints one.
+
+```toml
+[mcp_servers.sirno]
+command = "/absolute/path/to/sirno"
+args = ["util", "mcp"]
+```
+
+For JSON-based MCP configs, the same server is:
+
+```json
+{
+  "mcpServers": {
+    "sirno": {
+      "command": "/absolute/path/to/sirno",
+      "args": ["util", "mcp"]
+    }
+  }
+}
+```
+
+Reload the host, then call `cwd` with this repository root before using Sirno project tools.
+
 <details>
 <summary><strong>Shell completion</strong></summary>
 Multorum can generate shell completion scripts for Bash, Zsh, Fish, Elvish, and PowerShell. You can source those scripts directly from the binary for an always-up-to-date experience.
