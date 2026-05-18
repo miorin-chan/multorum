@@ -1,0 +1,41 @@
+[mono]
+# Markdown monograph path, resolved relative to this config file.
+path = "DESIGN.md"
+
+[lake]
+# Markdown entry lake path, resolved relative to this config file.
+path = "multorum-lake"
+# Paths in lake that Sirno skips while reading, checking, querying, and rendering footers.
+ignore = [".obsidian"]
+
+[witness]
+# Witness delimiter regex pairs; each first capture group is the entry id.
+# Canonical filename entry-id capture: ([^\x00-\x1F\x7F<>:"/\\|?*.,\r\n]+)
+[[witness.delimiters]]
+begin = '(?m)^[ \t]*//[ \t]*sirno:witness:([^\x00-\x1F\x7F<>:"/\\|?*.,\r\n]+):begin'
+end = '(?m)^[ \t]*//[ \t]*sirno:witness:([^\x00-\x1F\x7F<>:"/\\|?*.,\r\n]+):end'
+
+[[witness.delimiters]]
+begin = '(?m)^[ \t]*<!--[ \t]*sirno:witness:([^\x00-\x1F\x7F<>:"/\\|?*.,\r\n]+):begin[ \t]*-->'
+end = '(?m)^[ \t]*<!--[ \t]*sirno:witness:([^\x00-\x1F\x7F<>:"/\\|?*.,\r\n]+):end[ \t]*-->'
+
+[check]
+# Require generated footers to match current metadata during checks.
+render = true
+
+[structural]
+# Structural metadata fields.
+# `category` classifies entries by documented category entries.
+# `belongs` renders review neighborhoods into generated footers.
+# `refines` records vertical design refinement for query and review.
+
+[structural.category]
+
+[structural.belongs]
+to = { render = true, ripple = { lake = true } }
+from = { render = true, ripple = { lake = true, frost = true } }
+clique = { ripple = { lake = true } }
+
+[structural.refines]
+to = { ripple = { lake = true } }
+from = { ripple = { lake = true, frost = true } }
