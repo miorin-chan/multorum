@@ -9,6 +9,7 @@
 pub mod orchestrator;
 pub mod worker;
 
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, RwLock};
 
 use rmcp::ErrorData;
@@ -31,8 +32,8 @@ use super::error::{McpErrorCode, McpToolError};
 /// Runtime binding state for one MCP handler.
 ///
 /// The server defaults to the process working directory at startup.
-/// The `set_working_directory` tool allows the client to rebind the
-/// runtime to a different directory at any time.
+/// The `cwd` tool reports the bound directory and can rebind the
+/// runtime when its optional `path` argument is supplied.
 #[derive(Debug, Clone)]
 pub(crate) enum ServiceState<S> {
     /// Ready runtime service bound to a working directory.
@@ -41,38 +42,53 @@ pub(crate) enum ServiceState<S> {
     Failed(McpToolError),
 }
 
-/// Thread-safe wrapper around [`ServiceState`] that allows runtime
-/// rebinding via `set_working_directory`.
+/// Thread-safe wrapper around [`ServiceState`] and its configured path.
 pub(crate) struct DeferredService<S> {
+    pub(crate) cwd: RwLock<PathBuf>,
     pub(crate) state: RwLock<ServiceState<S>>,
 }
 
 impl<S> DeferredService<S> {
     /// Bind from the initial startup attempt (typically `from_current_dir`).
-    fn from_startup_result(result: Result<S, RuntimeError>) -> Self {
+    fn from_startup_result(cwd: PathBuf, result: Result<S, RuntimeError>) -> Self {
         let state = match result {
             | Ok(service) => ServiceState::Ready(service),
             | Err(error) => ServiceState::Failed(McpToolError::from(error)),
         };
-        Self { state: RwLock::new(state) }
+        Self { cwd: RwLock::new(cwd), state: RwLock::new(state) }
     }
 
-    /// Rebind the working directory by storing a new service
-    /// construction result. Replaces any previous binding and returns
-    /// the outcome so the caller can report it to the client.
-    fn bind(&self, result: Result<S, RuntimeError>) -> Result<(), McpToolError> {
-        let new_state = match result {
-            | Ok(service) => ServiceState::Ready(service),
+    /// Return the configured directory for this handler.
+    fn cwd(&self) -> PathBuf {
+        self.cwd.read().unwrap().clone()
+    }
+
+    /// Rebind the configured directory and store a new service
+    /// construction result.
+    ///
+    /// Replaces any previous binding, including with a failed binding,
+    /// so a later `cwd` call can still report the path that owns the
+    /// current state.
+    fn bind(&self, cwd: PathBuf, result: Result<S, RuntimeError>) -> Result<PathBuf, McpToolError> {
+        match result {
+            | Ok(service) => {
+                *self.cwd.write().unwrap() = cwd.clone();
+                *self.state.write().unwrap() = ServiceState::Ready(service);
+                Ok(cwd)
+            }
             | Err(error) => {
                 let mcp_err = McpToolError::from(error);
-                let ret = mcp_err.clone();
-                *self.state.write().unwrap() = ServiceState::Failed(mcp_err);
-                return Err(ret);
+                *self.cwd.write().unwrap() = cwd;
+                *self.state.write().unwrap() = ServiceState::Failed(mcp_err.clone());
+                Err(mcp_err)
             }
-        };
-        *self.state.write().unwrap() = new_state;
-        Ok(())
+        }
     }
+}
+
+/// Return the process directory for a failed startup binding.
+pub(crate) fn process_cwd() -> PathBuf {
+    std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."))
 }
 
 // ---------------------------------------------------------------------------
@@ -194,6 +210,18 @@ fn dispatch_tool<T: Serialize>(
         }
         | Err(runtime_err) => Ok(tool_error_result(&McpToolError::from(runtime_err))),
     }
+}
+
+/// JSON payload returned by the `cwd` tool.
+#[derive(Debug, Serialize)]
+struct CwdResult {
+    /// Current configured directory, rendered for MCP JSON clients.
+    path: String,
+}
+
+/// Serialize a current-directory result.
+fn cwd_result(path: &Path) -> Result<CallToolResult, rmcp::ErrorData> {
+    dispatch_tool(Ok(CwdResult { path: path.display().to_string() }))
 }
 
 /// Construct one tool-level MCP failure payload.

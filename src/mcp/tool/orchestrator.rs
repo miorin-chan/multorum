@@ -3,11 +3,12 @@
 use crate::mcp::dto::{ToolDescriptor, ToolInputDescriptor};
 
 use super::{
-    ToolInputSets, optional_boolean_input, required_string_input, required_string_list_input,
+    ToolInputSets, optional_boolean_input, optional_string_input, required_string_input,
+    required_string_list_input,
 };
 
-const SET_WORKING_DIRECTORY_INPUTS: &[ToolInputDescriptor] =
-    &[required_string_input("path", "Absolute path to the Multorum workspace root.")];
+const CWD_INPUTS: &[ToolInputDescriptor] =
+    &[optional_string_input("path", "Absolute path to the Multorum workspace root.")];
 
 const GET_WORKER_INPUTS: &[ToolInputDescriptor] =
     &[required_string_input("worker", "Runtime worker identity to inspect.")];
@@ -32,9 +33,9 @@ const FINALIZED_WORKER_INPUTS: &[ToolInputDescriptor] =
 pub fn descriptors() -> Vec<ToolDescriptor> {
     vec![
         ToolDescriptor {
-            name: "set_working_directory",
-            description: "Rebind the orchestrator server to a different workspace root directory. The server defaults to the process working directory at startup.",
-            inputs: SET_WORKING_DIRECTORY_INPUTS,
+            name: "cwd",
+            description: "Return the current orchestrator workspace root, or rebind the server when path is supplied.",
+            inputs: CWD_INPUTS,
         },
         ToolDescriptor {
             name: "rulebook_init",

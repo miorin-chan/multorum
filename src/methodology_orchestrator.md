@@ -21,7 +21,8 @@ Operate from the canonical workspace root. Treat Multorum as reactive infrastruc
 ## Preferred surfaces
 
 - Use the CLI for rulebook edits, perspective validation, perspective forwarding, Git inspection, and direct filesystem inspection.
-- Use MCP when typed worker-management calls or runtime snapshots materially help and the host is correctly bound to the canonical workspace.
+- Use MCP when typed worker-management calls or runtime snapshots materially help.
+- If the MCP binding is uncertain, call `cwd` without arguments before runtime calls. If it is not the canonical workspace root, call `cwd` with `path` to rebind.
 - Treat MCP as a transport projection over the filesystem-backed runtime, not as a separate control plane.
 - When publishing a bundle by path, treat the path as transferred ownership. Successful publication moves the files into `.multorum/` storage.
 

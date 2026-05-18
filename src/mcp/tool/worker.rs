@@ -2,18 +2,18 @@
 
 use crate::mcp::dto::{ToolDescriptor, ToolInputDescriptor};
 
-use super::{ToolInputSets, required_string_input};
+use super::{ToolInputSets, optional_string_input};
 
-const SET_WORKING_DIRECTORY_INPUTS: &[ToolInputDescriptor] =
-    &[required_string_input("path", "Absolute path to the managed worker worktree root.")];
+const CWD_INPUTS: &[ToolInputDescriptor] =
+    &[optional_string_input("path", "Absolute path to the managed worker worktree root.")];
 
 /// Return the worker MCP tool descriptors.
 pub fn descriptors() -> Vec<ToolDescriptor> {
     vec![
         ToolDescriptor {
-            name: "set_working_directory",
-            description: "Rebind the worker server to a different worktree root directory. The server defaults to the process working directory at startup.",
-            inputs: SET_WORKING_DIRECTORY_INPUTS,
+            name: "cwd",
+            description: "Return the current worker worktree root, or rebind the server when path is supplied.",
+            inputs: CWD_INPUTS,
         },
         ToolDescriptor {
             name: "get_contract",

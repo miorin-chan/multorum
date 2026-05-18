@@ -11,7 +11,7 @@
 // sirno:witness:orchestrator:end
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use crate::{
@@ -259,6 +259,11 @@ impl FsOrchestratorService {
     /// Construct the orchestrator service for a workspace root.
     pub fn new(workspace_root: impl Into<PathBuf>) -> Result<Self> {
         Ok(Self { fs: RuntimeFs::new(workspace_root.into())? })
+    }
+
+    /// Return the canonical workspace root this service uses.
+    pub(crate) fn workspace_root(&self) -> &Path {
+        self.fs.workspace_root()
     }
 
     /// Construct the orchestrator service for a workspace root with an

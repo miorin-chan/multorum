@@ -17,21 +17,22 @@ use crate::methodology::{MethodologyDocument, MethodologyRole};
 use crate::runtime::{CreateWorker, FsOrchestratorService, OrchestratorService, WorkerId};
 
 use super::{
-    DeferredService, ServiceState, args_or_empty, dispatch_tool, extract_reply,
+    DeferredService, ServiceState, args_or_empty, cwd_result, dispatch_tool, extract_reply,
     extract_required_payload, extract_sequence_filter, list_resource_templates_result,
     list_resources_result, list_tools_result, mcp_to_resource_error, optional_bool, optional_str,
-    optional_string_list, required_str, required_u64, resource_success, resource_text_success,
-    runtime_to_resource_error, server_info, tool_error_result, validate_tool_arguments,
+    optional_string_list, process_cwd, required_str, required_u64, resource_success,
+    resource_text_success, runtime_to_resource_error, server_info, tool_error_result,
+    validate_tool_arguments,
 };
 
 /// MCP server handler for the orchestrator surface.
 ///
 /// The handler defaults to the process working directory at startup.
-/// The `set_working_directory` tool allows the client to rebind the
-/// runtime to a different workspace root at any time.
+/// The `cwd` tool reports the bound workspace root or rebinds the
+/// runtime when `path` is supplied.
 pub struct OrchestratorHandler {
     /// Runtime service, defaulting to cwd and rebindable via
-    /// `set_working_directory`.
+    /// `cwd`.
     service: DeferredService<FsOrchestratorService>,
     tools: ListToolsResult,
     resources: ListResourcesResult,
@@ -51,23 +52,31 @@ impl OrchestratorHandler {
     /// for tests and programmatic embeddings that already hold a
     /// constructed service instance.
     pub fn with_service(service: FsOrchestratorService) -> Self {
-        Self::from_startup_result(Ok(service))
+        let cwd = service.workspace_root().to_path_buf();
+        Self::from_startup_result(cwd, Ok(service))
     }
 
     /// Construct the handler, defaulting to the process working
     /// directory.
     pub fn new() -> Self {
-        Self::from_startup_result(FsOrchestratorService::from_current_dir())
+        let result = FsOrchestratorService::from_current_dir();
+        let cwd = result
+            .as_ref()
+            .map(|service| service.workspace_root().to_path_buf())
+            .unwrap_or_else(|_| process_cwd());
+        Self::from_startup_result(cwd, result)
     }
 
     /// Construct the handler from an explicit startup result.
-    fn from_startup_result(result: crate::runtime::Result<FsOrchestratorService>) -> Self {
+    fn from_startup_result(
+        cwd: std::path::PathBuf, result: crate::runtime::Result<FsOrchestratorService>,
+    ) -> Self {
         let tools = list_tools_result(&crate::mcp::tool::orchestrator::descriptors());
         let resources = list_resources_result(&crate::mcp::resource::orchestrator::descriptors());
         let resource_templates =
             list_resource_templates_result(&crate::mcp::resource::orchestrator::templates());
         Self {
-            service: DeferredService::from_startup_result(result),
+            service: DeferredService::from_startup_result(cwd, result),
             tools,
             resources,
             resource_templates,
@@ -80,10 +89,17 @@ impl OrchestratorHandler {
     ) -> Result<CallToolResult, ErrorData> {
         validate_tool_arguments(name, &args, &crate::mcp::tool::orchestrator::descriptors())?;
 
-        if name == "set_working_directory" {
-            let path = required_str(&args, "path")?;
-            return match self.service.bind(FsOrchestratorService::new(path)) {
-                | Ok(()) => dispatch_tool(Ok(serde_json::json!({ "path": path }))),
+        if name == "cwd" {
+            let Some(path) = optional_str(&args, "path") else {
+                return cwd_result(&self.service.cwd());
+            };
+            let service = FsOrchestratorService::new(path);
+            let cwd = service
+                .as_ref()
+                .map(|service| service.workspace_root().to_path_buf())
+                .unwrap_or_else(|_| std::path::PathBuf::from(path));
+            return match self.service.bind(cwd, service) {
+                | Ok(path) => cwd_result(&path),
                 | Err(error) => Ok(tool_error_result(&error)),
             };
         }

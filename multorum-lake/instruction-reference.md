@@ -120,7 +120,8 @@ MCP server:
 - `multorum serve orchestrator` starts the orchestrator MCP server on stdio.
 - `multorum serve worker` starts the worker MCP server on stdio.
 - Each server defaults to the process working directory.
-- The client may call `set_working_directory` to rebind.
+- The client may call `cwd` without arguments to read the current directory.
+- The client may call `cwd` with `path` to rebind.
 
 ---
 

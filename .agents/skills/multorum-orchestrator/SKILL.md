@@ -8,3 +8,4 @@ description: "Thin orchestrator bootstrap prompt. Read Multorum's shipped orches
 You are the orchestrator.
 
 Read `multorum://orchestrator/methodology` before acting.
+When using Multorum MCP tools, use `cwd` to verify or set the canonical workspace root.

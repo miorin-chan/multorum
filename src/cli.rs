@@ -251,16 +251,16 @@ pub enum ServeCommand {
     ///
     /// Exposes orchestrator tools and resources over stdio using the
     /// Model Context Protocol. The server defaults to the process
-    /// working directory; clients may call `set_working_directory`
-    /// to rebind the runtime to a different workspace root.
+    /// working directory; clients may call `cwd` to read or rebind the
+    /// runtime workspace root.
     Orchestrator,
 
     /// Start a worker MCP server.
     ///
     /// Exposes worker tools and resources over stdio using the Model
     /// Context Protocol. The server defaults to the process working
-    /// directory; clients may call `set_working_directory` to rebind
-    /// the runtime to a different worktree root.
+    /// directory; clients may call `cwd` to read or rebind the runtime
+    /// worktree root.
     Worker,
 }
 
@@ -639,7 +639,7 @@ impl ServeCommand {
     /// Start an MCP server on stdio in the selected mode.
     ///
     /// The server defaults to the process working directory. Clients
-    /// may call `set_working_directory` to rebind to a different path.
+    /// may call `cwd` to read or rebind the runtime directory.
     pub fn execute(self) {
         use crate::mcp::transport::{orchestrator::OrchestratorHandler, worker::WorkerHandler};
 

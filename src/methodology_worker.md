@@ -13,7 +13,8 @@ Operate inside one provisioned worker worktree. Treat the current worker contrac
 ## Preferred surfaces
 
 - Use the worker-local CLI as the default interface because it runs directly against the filesystem-backed runtime in the current worktree.
-- Use worker MCP when the host is clearly bound to the managed worker worktree and typed tool calls materially help.
+- Use worker MCP when typed tool calls materially help.
+- If the MCP binding is uncertain, call `cwd` without arguments before runtime calls. If it is not the managed worker worktree, call `cwd` with `path` to rebind.
 - Treat MCP as a transport projection, not as a different runtime.
 - When publishing through a path-backed body or artifact, treat that path as consumed. Successful publication moves it into `.multorum/` storage.
 

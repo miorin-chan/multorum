@@ -160,14 +160,17 @@ multorum util completion powershell | Out-String | Invoke-Expression
 
 如果你的女王蜂是一个支持*模型上下文协议*（MCP）的代行者，你可以通过工具调用运行整个墨缇斯循环，而不是临时的 shell 编排。
 
-墨缇斯将高级的女王蜂和工蜂指导内容打包在二进制文件和 MCP 界面中。该指导是规范的引导文本。仓库本地的 skills（如果存在）只是指向已打包方法论的薄包装器。
+墨缇斯将高级的女王蜂和工蜂指导内容打包在二进制文件和 MCP 界面中。该指导是规范的引导文本。仓库本地的 skills（如果存在）是指向已打包方法论的薄包装器，并提醒代行者验证 MCP 运行时目录。
 
 <details>
 <summary><strong>MCP 安装指南</strong></summary>
 
 #### 1) 添加女王蜂 MCP 服务器
 
-将其添加到你的 MCP 主机配置。可选地，显式传递规范的工作区根目录，以防止服务器从意外的宿主 `cwd` 绑定自身。
+将其添加到你的 MCP 主机配置。
+服务器从宿主进程目录启动。
+启动后，无参数调用 `cwd` 以查看绑定的运行时目录。
+使用带 `path` 的 `cwd` 将服务器绑定到规范工作区根目录。
 
 ```json
 {
@@ -182,7 +185,9 @@ multorum util completion powershell | Out-String | Invoke-Expression
 
 #### 2) 添加工蜂 MCP 服务器
 
-为每个工蜂工作树重复此操作。可选地，显式传递该特定工作树，以防止工蜂服务器意外绑定到规范根目录或其他仓库。
+为每个工蜂工作树重复此操作。
+启动后，无参数调用 `cwd` 以查看绑定的运行时目录。
+使用带 `path` 的 `cwd` 将服务器绑定到对应的托管工蜂工作树。
 
 ```json
 {
@@ -197,7 +202,7 @@ multorum util completion powershell | Out-String | Invoke-Expression
 
 #### 3) 重新加载并验证
 
-重新加载你的 MCP 主机，确认服务器已启动。
+重新加载你的 MCP 主机，列出工具，并用 `cwd` 验证每个服务器。
 </details>
 
 <details>
@@ -207,6 +212,9 @@ multorum util completion powershell | Out-String | Invoke-Expression
 
 - 女王蜂 skill："你是女王蜂。在行动之前读取 `multorum://orchestrator/methodology`。"
 - 工蜂 skill："你是工蜂。在行动之前读取 `multorum://worker/methodology`。"
+
+每个 skill 也会提醒代行者在使用运行时工具之前用 `cwd` 验证或设置 MCP
+运行时目录。
 
 你可以使用以下命令安装：
 

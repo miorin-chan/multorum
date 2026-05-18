@@ -602,7 +602,7 @@ Audit rationale should be self-contained. Record actual findings in the audit bu
 
 Multorum exposes the runtime model over the Model Context Protocol as a transport projection, not as a separate source of truth. The filesystem-backed runtime remains canonical.
 
-High-level role guidance is shipped with the binary itself. The CLI prints that guidance through `multorum util methodology <role>`, and each MCP server exposes the same Markdown through a role-specific `methodology` resource. Repository-local skill files may exist as thin wrappers, but they are not a second documentation source.
+High-level role guidance is shipped with the binary itself. The CLI prints that guidance through `multorum util methodology <role>`, and each MCP server exposes the same Markdown through a role-specific `methodology` resource. Repository-local skill files may exist as thin wrappers around methodology loading and MCP directory verification, but they are not a second documentation source.
 
 ### Server Modes
 
@@ -613,7 +613,7 @@ The MCP surface is split into two stdio servers:
 
 Each mode exposes only the tools and resources that make sense for that runtime role.
 
-Both servers default to the process working directory at startup. If `cwd` is a valid workspace or worktree, the runtime is immediately available. Otherwise, the startup failure is deferred until the first tool or resource call. The `set_working_directory` tool allows the client to rebind the runtime to a different directory at any time.
+Both servers default to the process working directory at startup. If that directory is a valid workspace or worktree, the runtime is immediately available. Otherwise, the startup failure is deferred until the first tool or resource call. The `cwd` tool returns the current runtime directory when called without arguments. When `path` is supplied, it rebinds the runtime to that directory.
 
 ### Tools
 
@@ -661,7 +661,7 @@ Concrete:
 | `multorum://worker/inbox`       | Inbox mailbox listing for the active worker.                   |
 | `multorum://worker/status`      | Projected worker lifecycle status.                             |
 
-Worker-mode resources carry no worker identity parameter because the server is bound to a single worker worktree via `set_working_directory` — the identity is implicit.
+Worker-mode resources carry no worker identity parameter because the server is bound to a single worker worktree via `cwd` — the identity is implicit.
 
 ### Error Contract
 
@@ -743,5 +743,5 @@ multorum util completion powershell | Out-String | Invoke-Expression
 
 ### MCP Server
 
-- `multorum serve orchestrator` — Start the orchestrator MCP server on stdio. Defaults to the process working directory; the client may call `set_working_directory` to rebind.
-- `multorum serve worker` — Start the worker MCP server on stdio. Defaults to the process working directory; the client may call `set_working_directory` to rebind.
+- `multorum serve orchestrator` — Start the orchestrator MCP server on stdio. Defaults to the process working directory; the client may call `cwd` to read or rebind the runtime directory.
+- `multorum serve worker` — Start the worker MCP server on stdio. Defaults to the process working directory; the client may call `cwd` to read or rebind the runtime directory.

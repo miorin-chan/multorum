@@ -90,6 +90,42 @@ fn orchestrator_get_status() {
 }
 
 #[test]
+fn orchestrator_cwd_returns_bound_workspace_root() {
+    let (dir, svc) = setup_repo();
+    let handler = OrchestratorHandler::with_service(svc);
+
+    let result = handler.dispatch("cwd", empty_args()).unwrap();
+    assert_tool_success(&result);
+    assert_eq!(
+        tool_json(&result)["path"],
+        dir.path().canonicalize().unwrap().display().to_string()
+    );
+}
+
+#[test]
+fn orchestrator_cwd_rebinds_workspace_root() {
+    let (_dir, svc) = setup_repo();
+    let new_root = tempfile::tempdir().unwrap();
+    let handler = OrchestratorHandler::with_service(svc);
+
+    let result = handler
+        .dispatch("cwd", json_args(json!({"path": new_root.path().display().to_string()})))
+        .unwrap();
+    assert_tool_success(&result);
+    assert_eq!(
+        tool_json(&result)["path"],
+        new_root.path().canonicalize().unwrap().display().to_string()
+    );
+
+    let result = handler.dispatch("cwd", empty_args()).unwrap();
+    assert_tool_success(&result);
+    assert_eq!(
+        tool_json(&result)["path"],
+        new_root.path().canonicalize().unwrap().display().to_string()
+    );
+}
+
+#[test]
 fn orchestrator_list_perspectives() {
     let (_dir, svc) = setup_repo();
     let handler = OrchestratorHandler::with_service(svc);
@@ -665,11 +701,46 @@ fn worker_get_contract() {
 }
 
 #[test]
+fn worker_cwd_returns_bound_worktree_root() {
+    let (_dir, svc) = setup_repo();
+    let (_, worktree) = create_worker_runtime(&svc);
+    let worker_svc = FsWorkerService::new(&worktree).unwrap();
+    let handler = WorkerHandler::with_service(worker_svc);
+
+    let result = handler.dispatch("cwd", empty_args()).unwrap();
+    assert_tool_success(&result);
+    assert_eq!(tool_json(&result)["path"], worktree.canonicalize().unwrap().display().to_string());
+}
+
+#[test]
+fn worker_cwd_rebinds_worktree_root() {
+    let (_dir, svc) = setup_repo();
+    let (_, worktree) = create_worker_runtime(&svc);
+    let worker_svc = FsWorkerService::new(&worktree).unwrap();
+    let handler = WorkerHandler::with_service(worker_svc);
+
+    let result = handler
+        .dispatch("cwd", json_args(json!({"path": worktree.display().to_string()})))
+        .unwrap();
+    assert_tool_success(&result);
+    assert_eq!(tool_json(&result)["path"], worktree.canonicalize().unwrap().display().to_string());
+}
+
+#[test]
 fn worker_cwd_mismatch_returns_deferred_tool_error() {
     let handler = WorkerHandler::new();
 
     let result = handler.dispatch("get_status", empty_args()).unwrap();
     assert_tool_error(&result);
+}
+
+#[test]
+fn worker_cwd_mismatch_still_returns_configured_directory() {
+    let handler = WorkerHandler::new();
+
+    let result = handler.dispatch("cwd", empty_args()).unwrap();
+    assert_tool_success(&result);
+    assert!(tool_json(&result)["path"].is_string());
 }
 
 #[test]

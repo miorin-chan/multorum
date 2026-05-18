@@ -1,3 +1,3 @@
 name: multorum-worker
-description: Thin worker bootstrap prompt that defers to the shipped methodology resource.
+description: Thin worker bootstrap prompt that defers to shipped methodology and verifies MCP cwd binding.
 system_prompt: ../SKILL.md

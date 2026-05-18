@@ -118,14 +118,17 @@ I'd say most human users can understand most concepts within 10 minutes of pokin
 
 If your orchestrator is an MCP-capable agent, you can run the whole Multorum loop through tool calls instead of ad-hoc shell choreography.
 
-Multorum ships the high-level orchestrator and worker guidance inside the binary and MCP surfaces. That guidance is the canonical bootstrap text. Repository-local skills, when present, are only thin wrappers that point agents at the shipped methodology.
+Multorum ships the high-level orchestrator and worker guidance inside the binary and MCP surfaces. That guidance is the canonical bootstrap text. Repository-local skills, when present, are thin wrappers that point agents at the shipped methodology and remind them to verify the MCP runtime directory.
 
 <details>
 <summary><strong>MCP installation guide</strong></summary>
 
 #### 1) Add the orchestrator MCP server
 
-Add this to your MCP host config. Optionally, pass the canonical workspace root explicitly so the server cannot bind itself from an accidental host `cwd`.
+Add this to your MCP host config.
+The server starts from the host process directory.
+After startup, call `cwd` without arguments to inspect the bound runtime directory.
+Call `cwd` with `path` to bind the server to the canonical workspace root.
 
 ```json
 {
@@ -140,7 +143,9 @@ Add this to your MCP host config. Optionally, pass the canonical workspace root 
 
 #### 2) Add a worker MCP server
 
-Repeat for each worker worktree. Optionally, pass that specific worktree explicitly so the worker server cannot accidentally bind to the canonical root or another repo.
+Repeat for each worker worktree.
+After startup, call `cwd` without arguments to inspect the bound runtime directory.
+Call `cwd` with `path` to bind the server to that specific managed worker worktree.
 
 ```json
 {
@@ -155,7 +160,7 @@ Repeat for each worker worktree. Optionally, pass that specific worktree explici
 
 #### 3) Reload and verify
 
-Reload your MCP host and see if the servers are up.
+Reload your MCP host, list the tools, and verify each server with `cwd`.
 </details>
 
 <details>
@@ -165,6 +170,9 @@ This repository also ships minimal skills for hosts that auto-discover prompt fi
 
 - Orchestrator skill: "You are the orchestrator. Read `multorum://orchestrator/methodology` before acting."
 - Worker skill: "You are the worker. Read `multorum://worker/methodology` before acting."
+
+Each skill also reminds the agent to verify or set the MCP runtime directory
+with `cwd` before using runtime tools.
 
 You can install them with
 

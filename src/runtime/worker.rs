@@ -4,7 +4,7 @@
 //! frontends and the default storage-backed implementation used by
 //! the CLI.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use crate::vcs::{CanonicalCommitHash, GitVcs, VersionControl};
@@ -102,6 +102,11 @@ impl FsWorkerService {
         let project = CurrentProject::with_vcs(&std::env::current_dir()?, Arc::clone(&vcs))?;
         let worktree_root = project.worker_repo_root()?.to_path_buf();
         Self::with_vcs(worktree_root, vcs)
+    }
+
+    /// Return the canonical worker worktree root this service uses.
+    pub(crate) fn worktree_root(&self) -> &Path {
+        &self.worktree_root
     }
 
     fn contract_view(&self) -> Result<WorkerContractView> {

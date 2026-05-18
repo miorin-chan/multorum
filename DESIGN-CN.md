@@ -644,7 +644,7 @@ head_commit = "a1b2c3d"          # 可选，用于提交类消息
 
 墨缇斯通过*模型上下文协议*（MCP）暴露运行时模型作为传输投影，而非独立的真相来源。以文件系统为基础的运行时保持权威地位。
 
-高级角色指导随二进制文件一起打包。CLI 通过 `multorum util methodology <role>` 输出该指导，每个 MCP 服务器通过角色对应的 `methodology` 资源暴露相同的 Markdown。仓库本地的技能文件可作为薄层包装存在，但它们不是第二份文档来源。
+高级角色指导随二进制文件一起打包。CLI 通过 `multorum util methodology <role>` 输出该指导，每个 MCP 服务器通过角色对应的 `methodology` 资源暴露相同的 Markdown。仓库本地的技能文件可作为方法论读取和 MCP 目录验证的薄层包装存在，但它们不是第二份文档来源。
 
 ### 服务器模式
 
@@ -655,7 +655,7 @@ MCP 接口分为两个 stdio 服务器：
 
 每种模式仅暴露对该运行时角色有意义的工具和资源。
 
-两个服务器均默认使用启动时的进程工作目录。如果 `cwd` 是有效的工作区或工作树，运行时立即可用。否则，启动失败推迟到首次工具或资源调用时。`set_working_directory` 工具允许客户端随时将运行时重新绑定到另一目录。
+两个服务器均默认使用启动时的进程工作目录。如果该目录是有效的工作区或工作树，运行时立即可用。否则，启动失败推迟到首次工具或资源调用时。`cwd` 工具在无参数调用时返回当前运行时目录。提供 `path` 时，它将运行时重新绑定到该目录。
 
 ### 工具
 
@@ -703,7 +703,7 @@ MCP 资源暴露运行时状态的只读投影。
 | `multorum://worker/inbox`       | 当前工蜂的收件箱邮箱列表。         |
 | `multorum://worker/status`      | 投影的工蜂生命周期状态。           |
 
-工蜂模式资源不携带工蜂身份参数，因为服务器通过 `set_working_directory` 绑定到单一工蜂工作树——身份是隐含的。
+工蜂模式资源不携带工蜂身份参数，因为服务器通过 `cwd` 绑定到单一工蜂工作树——身份是隐含的。
 
 ### 错误契约
 
@@ -785,5 +785,5 @@ multorum util completion powershell | Out-String | Invoke-Expression
 
 ### MCP 服务器
 
-- `multorum serve orchestrator` — 在 stdio 上启动女王蜂 MCP 服务器。默认使用进程工作目录；客户端可调用 `set_working_directory` 重新绑定。
-- `multorum serve worker` — 在 stdio 上启动工蜂 MCP 服务器。默认使用进程工作目录；客户端可调用 `set_working_directory` 重新绑定。
+- `multorum serve orchestrator` — 在 stdio 上启动女王蜂 MCP 服务器。默认使用进程工作目录；客户端可调用 `cwd` 读取或重新绑定运行时目录。
+- `multorum serve worker` — 在 stdio 上启动工蜂 MCP 服务器。默认使用进程工作目录；客户端可调用 `cwd` 读取或重新绑定运行时目录。
