@@ -1,3 +1,0 @@
-name: sirno-wiki-entry
-description: Split a monolithic design document into smaller linked Sirno Wiki Entry pages with stable ids, minimal prose churn, and review metadata.
-system_prompt: ../SKILL.md
