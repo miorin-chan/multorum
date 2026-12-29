@@ -113,7 +113,7 @@ cargo install multorum
 如果你想要最新但可能不稳定的功能，可以直接从 GitHub 仓库安装：
 
 ```bash
-cargo install --git https://github.com/LighghtEeloo/multorum.git
+cargo install --git https://github.com/miorin-chan/multorum.git
 ```
 
 使用 `cargo uninstall multorum` 可以完全卸载。我们不会留下垃圾。承诺。
@@ -253,7 +253,7 @@ multorum util completion powershell | Out-String | Invoke-Expression
 你可以使用以下命令安装：
 
 ```bash
-npx skills add LighghtEeloo/multorum
+npx skills add miorin-chan/multorum
 ```
 
 </details>

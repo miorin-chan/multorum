@@ -71,7 +71,7 @@ Distribution packages and prebuilt binaries are on their way, once the project i
 If you want the latest yet potentially unstable features, you can install directly from the GitHub repository:
 
 ```bash
-cargo install --git https://github.com/LighghtEeloo/multorum.git
+cargo install --git https://github.com/miorin-chan/multorum.git
 ```
 
 Use `cargo uninstall multorum` to completely remove it. We won't litter. Promise.
@@ -211,7 +211,7 @@ with `cwd` before using runtime tools.
 You can install them with
 
 ```bash
-npx skills add LighghtEeloo/multorum
+npx skills add miorin-chan/multorum
 ```
 
 </details>
