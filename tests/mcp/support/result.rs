@@ -1,6 +1,6 @@
 //! MCP result extraction and assertion helpers.
 
-use rmcp::model::{CallToolResult, RawContent, ReadResourceResult, ResourceContents};
+use rmcp::model::{CallToolResult, ContentBlock, ReadResourceResult, ResourceContents};
 use serde_json::Value;
 
 pub fn empty_args() -> serde_json::Map<String, Value> {
@@ -43,8 +43,8 @@ pub fn merge_worker_args(worker: &str) -> serde_json::Map<String, Value> {
 /// Extract the text payload from a successful tool call result.
 pub fn tool_text(result: &CallToolResult) -> &str {
     assert!(!result.content.is_empty(), "tool result has no content");
-    match &result.content[0].raw {
-        | RawContent::Text(text) => &text.text,
+    match &result.content[0] {
+        | ContentBlock::Text(text) => &text.text,
         | _ => panic!("expected text content in tool result"),
     }
 }

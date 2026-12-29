@@ -6,9 +6,9 @@
 use std::future::Future;
 
 use rmcp::model::{
-    CallToolRequestParams, CallToolResult, ListResourceTemplatesResult, ListResourcesResult,
-    ListToolsResult, PaginatedRequestParams, ReadResourceRequestParams, ReadResourceResult,
-    ServerInfo,
+    CallToolRequestParams, CallToolResponse, CallToolResult, ListResourceTemplatesResult,
+    ListResourcesResult, ListToolsResult, PaginatedRequestParams, ReadResourceRequestParams,
+    ReadResourceResponse, ReadResourceResult, ServerConfig,
 };
 use rmcp::service::{RequestContext, RoleServer};
 use rmcp::{ErrorData, ServerHandler};
@@ -183,7 +183,7 @@ impl WorkerHandler {
 }
 
 impl ServerHandler for WorkerHandler {
-    fn get_info(&self) -> ServerInfo {
+    fn get_info(&self) -> ServerConfig {
         server_info("multorum-worker")
     }
 
@@ -195,9 +195,9 @@ impl ServerHandler for WorkerHandler {
 
     fn call_tool(
         &self, request: CallToolRequestParams, _context: RequestContext<RoleServer>,
-    ) -> impl Future<Output = Result<CallToolResult, ErrorData>> + Send + '_ {
+    ) -> impl Future<Output = Result<CallToolResponse, ErrorData>> + Send + '_ {
         let args = args_or_empty(request.arguments);
-        std::future::ready(self.dispatch(&request.name, args))
+        std::future::ready(self.dispatch(&request.name, args).map(CallToolResponse::from))
     }
 
     fn list_resources(
@@ -214,7 +214,7 @@ impl ServerHandler for WorkerHandler {
 
     fn read_resource(
         &self, request: ReadResourceRequestParams, _context: RequestContext<RoleServer>,
-    ) -> impl Future<Output = Result<ReadResourceResult, ErrorData>> + Send + '_ {
-        std::future::ready(self.read(&request.uri))
+    ) -> impl Future<Output = Result<ReadResourceResponse, ErrorData>> + Send + '_ {
+        std::future::ready(self.read(&request.uri).map(ReadResourceResponse::from))
     }
 }

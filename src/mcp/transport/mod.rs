@@ -14,9 +14,9 @@ use std::sync::{Arc, RwLock};
 
 use rmcp::ErrorData;
 use rmcp::model::{
-    Annotated, CallToolResult, Implementation, ListResourceTemplatesResult, ListResourcesResult,
-    ListToolsResult, RawContent, RawResource, RawResourceTemplate, ReadResourceResult, Resource,
-    ResourceContents, ResourceTemplate, ServerCapabilities, ServerInfo, Tool,
+    CallToolResult, ContentBlock, Implementation, ListResourceTemplatesResult, ListResourcesResult,
+    ListToolsResult, ReadResourceResult, Resource, ResourceContents, ResourceTemplate,
+    ServerCapabilities, ServerConfig, Tool,
 };
 use serde::Serialize;
 use serde_json::Value;
@@ -95,10 +95,10 @@ pub(crate) fn process_cwd() -> PathBuf {
 // Server info construction
 // ---------------------------------------------------------------------------
 
-/// Build an MCP `ServerInfo` for the given mode name.
-fn server_info(name: &str) -> ServerInfo {
+/// Build an MCP `ServerConfig` for the given mode name.
+fn server_info(name: &str) -> ServerConfig {
     let capabilities = ServerCapabilities::builder().enable_tools().enable_resources().build();
-    ServerInfo::new(capabilities)
+    ServerConfig::new(capabilities)
         .with_server_info(Implementation::new(name, env!("CARGO_PKG_VERSION")))
 }
 
@@ -153,19 +153,17 @@ fn to_rmcp_tool(descriptor: &ToolDescriptor) -> Tool {
 
 /// Convert one internal [`ResourceDescriptor`] into an rmcp [`Resource`].
 fn to_rmcp_resource(descriptor: &ResourceDescriptor) -> Resource {
-    let mut raw = RawResource::new(descriptor.uri, descriptor.uri);
-    raw.description = Some(descriptor.description.to_string());
-    raw.mime_type = Some(descriptor.mime_type.into());
-    Annotated::new(raw, None)
+    Resource::new(descriptor.uri, descriptor.uri)
+        .with_description(descriptor.description)
+        .with_mime_type(descriptor.mime_type)
 }
 
 /// Convert one internal [`ResourceTemplateDescriptor`] into an rmcp
 /// [`ResourceTemplate`].
 fn to_rmcp_resource_template(descriptor: &ResourceTemplateDescriptor) -> ResourceTemplate {
-    let raw = RawResourceTemplate::new(descriptor.uri_template, descriptor.uri_template)
+    ResourceTemplate::new(descriptor.uri_template, descriptor.uri_template)
         .with_description(descriptor.description)
-        .with_mime_type(descriptor.mime_type);
-    Annotated::new(raw, None)
+        .with_mime_type(descriptor.mime_type)
 }
 
 /// Convert a full tool descriptor list into rmcp [`ListToolsResult`].
@@ -206,7 +204,7 @@ fn dispatch_tool<T: Serialize>(
                     None,
                 )
             })?;
-            Ok(CallToolResult::success(vec![Annotated::new(RawContent::text(json), None)]))
+            Ok(CallToolResult::success(vec![ContentBlock::text(json)]))
         }
         | Err(runtime_err) => Ok(tool_error_result(&McpToolError::from(runtime_err))),
     }
@@ -230,7 +228,7 @@ fn tool_error_result(error: &McpToolError) -> CallToolResult {
         "code": error.code.as_str(),
         "message": error.message,
     });
-    CallToolResult::error(vec![Annotated::new(RawContent::text(json.to_string()), None)])
+    CallToolResult::error(vec![ContentBlock::text(json.to_string())])
 }
 
 /// Serialize a runtime result into a [`ReadResourceResult`] text body.
@@ -525,11 +523,11 @@ mod tests {
             list_resource_templates_result(&crate::mcp::resource::orchestrator::templates());
         assert_eq!(templates.resource_templates.len(), 2);
         assert_eq!(
-            templates.resource_templates[0].raw.uri_template,
+            templates.resource_templates[0].uri_template,
             "multorum://orchestrator/workers/{worker}"
         );
         assert_eq!(
-            templates.resource_templates[1].raw.uri_template,
+            templates.resource_templates[1].uri_template,
             "multorum://orchestrator/workers/{worker}/outbox"
         );
     }
